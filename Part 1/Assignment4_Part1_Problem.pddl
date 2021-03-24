@@ -1,32 +1,35 @@
 (define (problem A4P1)
     (:domain fap1)
 
-    (:objects 
+    (:objects
         fBoatyMcBoatFace
         hOban hCastlebay hCraignure
         c1 c2
     )
     
     (:init
-        (ferry fBoatyMcBoatFace)
-        (harbour hOban)
+        (ferry fBoatyMcBoatFace)    ;; Ferry
+
+        (harbour hOban)                 ;; Harbours
         (harbour hCastlebay)
         (harbour hCraignure)
-        (container c1)
+
+        (container c1)                  ;; Containers
         (container c2)
-        (route hOban hCastlebay)
+
+        (route hOban hCastlebay)        ;; Routes (Treated as bi-directional)
         (route hOban hCraignure)
-        (at fBoatyMcBoatFace hOban)
+
+        (at fBoatyMcBoatFace hOban)     ;; Initial Locations
         (at c1 hCastlebay)
         (at c2 hCastlebay)
     )
     
     (:goal
         (and 
-            (at fBoatyMcBoatFace hCastlebay)
-            (at c1 hCastlebay)
-            (at c1 hCastlebay)
+            (at fBoatyMcBoatFace hCraignure)
+            (at c1 hCraignure)
+            (at c2 hCraignure)
         )
     )
-
 )

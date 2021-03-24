@@ -20,7 +20,12 @@
                 (harbour ?currentHarbour) 
                 (harbour ?destinationHarbour)
                 (at ?ferry ?currentHarbour)
-                (route ?currentHarbour ?destinationHarbour)
+
+                (or
+                    (route ?currentHarbour ?destinationHarbour) ;; Bi-Directional sailing
+                    (route ?destinationHarbour ?currentHarbour)
+                )
+                
         )
         :effect (
             and 
@@ -66,7 +71,7 @@
                 (container ?container)
                 
                 (at ?ferry ?harbour)
-                (at ?container ?harbour)
+                (not (at ?container ?harbour))
                     
                 (carrying ?ferry ?container)
         )
